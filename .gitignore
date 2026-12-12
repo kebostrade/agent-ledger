@@ -1,2 +1,6 @@
 *.log
 .sandbox
+video/chk-*.png
+video/f??.png
+video/list.txt
+video/shot-*.png
