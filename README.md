@@ -62,7 +62,7 @@ checkout of the Gno sources for the stdlibs (`-root`).
 
 ```bash
 export GNOROOT=/path/to/gno-src
-gnodev local -root "$GNOROOT" -no-web -paths gno.land/r/dima/agentledger ./r/dima/agentledger
+gnodev local -root "$GNOROOT" -no-web -paths gno.land/r/g1rvwdktyrphxffv9mfw20uu3xwzz039kyvytvtv/agentledger ./r/dima/agentledger
 gno test -v .                       # in r/dima/agentledger
 ```
 
@@ -78,13 +78,20 @@ gnokey query auth/accounts/<your-address> -remote https://rpc.onyx.testnets.gno.
 # 3. deploy the realm
 cd r/dima/agentledger
 gnokey maketx addpkg \
-  -pkgpath gno.land/r/dima/agentledger -pkgdir . \
+  -pkgpath gno.land/r/g1rvwdktyrphxffv9mfw20uu3xwzz039kyvytvtv/agentledger -pkgdir . \
   -gas-wanted 20000000 -gas-fee 1000000ugnot \
   -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 mykey
 ```
 
 The deployment link the hackathon asks for is
-`https://gno.land/r/dima/agentledger` (Onyx gnoweb) once step 3 lands.
+`https://gno.land/r/g1rvwdktyrphxffv9mfw20uu3xwzz039kyvytvtv/agentledger` (Onyx gnoweb) once step 3 lands.
+
+## Namespace
+
+The realm is deployed under the address's **pseudo-anonymous namespace**
+(`gno.land/r/<address>/…`), which every account owns by default — no name
+registration needed. That is why the path contains the deployer address rather
+than a pretty name.
 
 ## What is still missing for the Gnome Tavern submission
 

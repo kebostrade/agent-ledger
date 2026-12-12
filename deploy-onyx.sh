@@ -11,7 +11,7 @@ GNOBIN="$HOME/bin"
 KEY="${GNO_KEY:-gno-onyx}"
 RPC="${GNO_RPC:-https://rpc.onyx.testnets.gno.land:443}"
 CHAIN_ID="${GNO_CHAIN_ID:-onyx-1}"
-PKGPATH="gno.land/r/dima/agentledger"
+PKGPATH="gno.land/r/g1rvwdktyrphxffv9mfw20uu3xwzz039kyvytvtv/agentledger"
 PKGDIR="$(cd "$(dirname "$0")" && pwd)/r/dima/agentledger"
 PASSFILE="$HOME/.hermes/state/gno-onyx.pass"
 WAIT=1800
@@ -28,8 +28,10 @@ ADDR=$("$GNOBIN/gnokey" list 2>/dev/null | awk -v k="$KEY" '$0 ~ k {for(i=1;i<=N
 [ -z "$ADDR" ] && { echo "❌ ключ $KEY не знайдено (gnokey add $KEY)"; exit 1; }
 
 balance() {
+  # Відповідь ноди: {"BaseAccount":{...,"coins":"300000000ugnot",...}} — гроші лежать
+  # у рядку coins, а не окремим полем "ugnot". Парсимо саме цей рядок.
   "$GNOBIN/gnokey" query auth/accounts/"$ADDR" -remote "$RPC" 2>/dev/null \
-    | grep -o '"ugnot":"[0-9]*"' | head -1 | tr -dc '0-9'
+    | grep -o '"coins": *"[0-9]*ugnot"' | head -1 | tr -dc '0-9'
 }
 
 echo "адреса : $ADDR"
@@ -66,4 +68,4 @@ echo "=== перевірка через qrender"
 sleep 3
 "$GNOBIN/gnokey" query vm/qrender -remote "$RPC" -data "$PKGPATH:" 2>&1 | head -20
 echo
-echo "лінк для сабміту: https://gno.land/$PKGPATH"
+echo "лінк для сабміту: https://gno.land/${PKGPATH#gno.land/}"
