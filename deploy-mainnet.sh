@@ -24,7 +24,7 @@ case "${1:---check}" in
   price=$(curl -s -m 15 'https://api.coingecko.com/api/v3/simple/price?ids=gno-land&vs_currencies=usd' | sed -E 's/.*"usd":([0-9.]+).*/\1/')
   echo "GNOT ≈ \$$price → whole deploy ≈ \$$(awk -v d="$dep" -v p="$price" 'BEGIN{printf "%.4f", (d+20000)/1e9*p}')"
   if [ -f "$PASSFILE" ]; then
-    addr=$("$GNOKEY" list 2>/dev/null | grep -o 'addr: g1[a-z0-9]*' | head -1 | cut -d' ' -f2)
+    addr=$("$GNOKEY" list 2>/dev/null | grep "$KEY" | grep -o 'addr: g1[a-z0-9]*' | head -1 | cut -d' ' -f2)
     echo "key: $addr"
     echo "balance on mainnet: $("$GNOKEY" query auth/accounts/"$addr" -remote "$RPC" 2>/dev/null | grep -o '"coins": "[^"]*"' || echo 'no account yet')"
   else
