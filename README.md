@@ -93,12 +93,29 @@ The realm is deployed under the address's **pseudo-anonymous namespace**
 registration needed. That is why the path contains the deployer address rather
 than a pretty name.
 
+## Live on Onyx testnet (deployed & exercised 15 Dec 2026, 19:55 UTC)
+
+Realm: https://onyx.testnets.gno.land/r/g1syvg2sankz2r7arqx02ewwfdaawcmpgdececq7/agentledger
+
+On-chain audit trail (4 entries, blocks 1884778–1884781):
+
+| seq | action | verdict | reason | block | tx |
+|---|---|---|---|---|---|
+| 1 | transfer | allowed | ok | 1884778 | /4BCrhn1PqUPn9WpKz8QqjATq/LOJqUgHYttsIQ9IjU= |
+| 2 | transfer | allowed | ok | 1884779 | cee/QVi4A8Yxsx9ES8k9M1L8d5PIEjUNF8Dmiqu5+n8= |
+| 3 | transfer | denied | epoch budget exhausted | 1884780 | NHoBYDpA5f4P6j0CZvlW8KqEIGlBZD2gkwqrtJr0LaU= |
+| 4 | delete_all | denied | action not in whitelist | 1884781 | QsWdFvJcKS5QbVj7dJfOzNKB5/VXTpAC3ngGn+zFqFQ= |
+
+Policy: 2 actions (transfer, query), 2 allowed per 100-block epoch. tx `qd7Ox1QGGua17vhYMDf/Ps92tqOccdSCyF1HfQiDWak=` (block 1884777).
+Calls were sent from the agent key `g1syvg...ecq7` with `gnokey maketx call` (same key gnomcp uses).
+
 ## What is still missing for the Gnome Tavern submission
 
-- [ ] deploy to Onyx, capture the live link
-- [ ] `gnomcp` agent that calls `Request` before acting and obeys the answer
-- [ ] 3-minute demo video (three actions, one of them blocked by policy)
+- [x] deploy to Onyx, capture the live link
+- [x] live run from the agent key on Onyx: allowed / allowed / denied-budget / denied-whitelist (table above)
+- [ ] 3-minute demo video (three actions, one of them blocked by policy) — 61s and 116s cuts exist in `video/`; final 3-min version optional
 - [ ] submission text on DoraHacks
+- [ ] optional: mainnet deploy (needs ≥1 GNOT on key `g1gajgrpyz3pjtapdr2jy4zxpdjygafuf54yakek`)
 
 Deadline: **2026-12-18 01:00 UTC**.
 

@@ -27,3 +27,20 @@ the fault was never our code: the network accepts deploys and parks them.
    (organizers approve submissions), or deploy again once approved — same path, same key.
 3. Meanwhile the submission can ship with: public repo + tests + the local-chain demo video + this tx
    as the deployment receipt.
+
+
+---
+
+# LIVE on Onyx testnet — 2026-12-15 19:55 UTC
+
+Realm: https://onyx.testnets.gno.land/r/g1syvg2sankz2r7arqx02ewwfdaawcmpgdececq7/agentledger
+
+- approved by network approvers; gnoweb renders the audit trail
+- SetPolicy(agent=g1syvg…, maxPerEpoch=2, epoch=100, actions="transfer,query") → tx qd7Ox1QGGua17vhYMDf/Ps92tqOccdSCyF1HfQiDWak= (block 1884777)
+- Request(transfer) → allowed — /4BCrhn1PqUPn9WpKz8QqjATq/LOJqUgHYttsIQ9IjU= (1884778)
+- Request(transfer) → allowed — cee/QVi4A8Yxsx9ES8k9M1L8d5PIEjUNF8Dmiqu5+n8= (1884779)
+- Request(transfer) → denied: epoch budget exhausted — NHoBYDpA5f4P6j0CZvlW8KqEIGlBZD2gkwqrtJr0LaU= (1884780)
+- Request(delete_all) → denied: action not in whitelist — QsWdFvJcKS5QbVj7dJfOzNKB5/VXTpAC3ngGn+zFqFQ= (1884781)
+
+Render before: entries 0, agents with policy 0. After: entries 4, agents with policy 1.
+Agent key `g1syvg2sankz2r7arqx02ewwfdaawcmpgdececq7` (~48.8 GNOT on Onyx; key imported to gnokey as `agent-onyx` from gnomcp's default.key).
